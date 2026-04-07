@@ -1,0 +1,33 @@
+{
+  "name": "clj-std",
+  "version": "0.1.0",
+  "description": "Clojure core standard library elegance in TypeScript/ES6",
+  "license": "ISC",
+  "author": "KingBunz",
+  "type": "module",
+  "main": "./dist/clj-std.js",
+  "module": "./dist/clj-std.js",
+  "exports": {
+    ".": "./dist/clj-std.js",
+    "./string": "./dist/string.js",
+    "./set": "./dist/set.js"
+  },
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "immer": "^10.1.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "vite": "^5.2.11",
+    "vite-plugin-dts": "^3.9.1",
+    "vitest": "^1.6.0"
+  }
+}

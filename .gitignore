@@ -1,0 +1,15 @@
+node_modules/
+dist/
+
+# Editor / tool state
+.claude/
+.clj-kondo/
+.lsp/
+.calva/
+
+# Reference material
+reference/
+
+# OS
+.DS_Store
+Thumbs.db

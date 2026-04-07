@@ -1,0 +1,43 @@
+name: Publish to npm
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      - run: npm ci
+
+      - run: npm run test
+
+      - run: npm run typecheck
+
+      - run: npm run build
+
+      - name: Check if version is new
+        id: version-check
+        run: |
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          NPM_VERSION=$(npm view clj-std version 2>/dev/null || echo "0.0.0")
+          if [ "$PKG_VERSION" != "$NPM_VERSION" ]; then
+            echo "new_version=true" >> $GITHUB_OUTPUT
+            echo "Publishing $PKG_VERSION (current npm: $NPM_VERSION)"
+          else
+            echo "new_version=false" >> $GITHUB_OUTPUT
+            echo "Version $PKG_VERSION already published, skipping"
+          fi
+
+      - name: Publish
+        if: steps.version-check.outputs.new_version == 'true'
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
